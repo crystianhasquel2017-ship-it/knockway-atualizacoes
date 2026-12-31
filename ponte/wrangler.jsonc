@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "knockway-ponte",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // Nada de registros: nem IP, nem endereço, nem horário de uso.
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ENDERECO", "class_name": "Endereco" },
+      { "name": "PORTEIRO", "class_name": "Porteiro" }
+    ]
+  },
+  // Classes com armazenamento SQLite, o tipo aceito no plano gratuito.
+  "exports": {
+    "Endereco": { "type": "durable-object", "storage": "sqlite" },
+    "Porteiro": { "type": "durable-object", "storage": "sqlite" }
+  }
+}
