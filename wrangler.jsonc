@@ -1,0 +1,20 @@
+{
+  // A Cloudflare publica a ponte a partir da raiz deste repositório, com este nome.
+  // O código e as explicações estão em ponte/. Mantenha igual ao ponte/wrangler.jsonc.
+  "name": "knockway-atualizacoes",
+  "main": "ponte/src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ENDERECO", "class_name": "Endereco" },
+      { "name": "PORTEIRO", "class_name": "Porteiro" }
+    ]
+  },
+  "exports": {
+    "Endereco": { "type": "durable-object", "storage": "sqlite" },
+    "Porteiro": { "type": "durable-object", "storage": "sqlite" }
+  }
+}
